@@ -1,0 +1,11 @@
+aws_region                = "ap-southeast-1"
+aws_profile               = "default"
+project_name              = "myanmar-cloud-data-platform"
+environment               = "dev"
+bucket_name               = "replace-with-a-globally-unique-bucket-name"
+glue_database_name        = "myanmar_retail_catalog"
+enable_redshift_serverless = false
+
+# Only set these if enable_redshift_serverless = false
+# redshift_admin_username = "awsuser"
+# redshift_admin_password = "replace-with-a-strong-password"

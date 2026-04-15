@@ -1,0 +1,52 @@
+project:
+  name: myanmar-cloud-data-platform-aws
+  environment: dev
+  timezone: Asia/Yangon
+  currency: MMK
+
+storage:
+  bucket_name: myanmar-retail-lake-dev
+  base_prefix: ""
+  raw_prefix: raw
+  processed_prefix: processed
+  curated_prefix: curated
+  quarantine_prefix: quarantine
+  warehouse_prefix: warehouse
+
+datasets:
+  batch_entities:
+    - customers
+    - products
+    - regions
+    - stores
+    - orders
+    - order_items
+    - payments
+    - inventory
+  streaming_entities:
+    - order_events
+
+processing:
+  partition_column_raw: ingest_date
+  partition_column_processed: partition_date
+  state_prefix: state
+  curated_fact_partition_columns:
+    fact_orders: order_date
+    fact_order_items: order_date
+    fact_payments: payment_date
+    fact_inventory: snapshot_date
+  curated_dimension_partition_column: load_date
+  write_format: parquet
+  idempotent_mode: partition_overwrite
+
+quality:
+  quarantine_invalid_records: true
+  fail_on_threshold_breach: false
+
+warehouse:
+  schema: retail_analytics
+  iam_role_arn: arn:aws:iam::123456789012:role/de-myanmar-redshift-load-role
+  copy_options:
+    - FORMAT AS PARQUET
+    - STATUPDATE ON
+    - COMPUPDATE AUTO

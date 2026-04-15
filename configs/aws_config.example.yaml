@@ -1,0 +1,20 @@
+aws:
+  region: ap-southeast-1
+  profile: default
+  bucket_name: replace-with-your-unique-bucket-name
+  glue_database: myanmar_retail_catalog
+  scripts_prefix: scripts/glue_jobs
+  raw_prefix: raw
+  processed_prefix: processed
+  curated_prefix: curated
+  quarantine_prefix: quarantine
+
+redshift:
+  enabled: false
+  database: analytics
+  workgroup: myanmar_cloud_data_platform_dev
+
+glue:
+  version: "4.0"
+  worker_type: G.1X
+  number_of_workers: 2
